@@ -57,6 +57,9 @@
     };
     const meta = () => { if (vid.duration && isFinite(vid.duration)) dur = vid.duration; };
     ['loadedmetadata', 'durationchange', 'canplay'].forEach((e) => vid.addEventListener(e, meta));
+    vid.addEventListener('loadeddata', () => {
+      if (dir === 'f' && vid.currentTime < 0.02 && rawP() < 0.01) vid.currentTime = 0.02;
+    }, { once: true });
     meta();
     const rawP = () => {
       const r = hero.getBoundingClientRect();
