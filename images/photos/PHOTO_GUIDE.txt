@@ -1,0 +1,50 @@
+AMPLIFY WEDDINGS – PHOTO GUIDE
+==============================
+Put each photo in this folder (images/photos/) with EXACTLY the file name shown.
+The website picks it up automatically and fills the card/arch/circle perfectly.
+Any photo you have not added yet simply keeps the current design.
+
+Tips
+- Real photos from your own shoots look best. For AI images (Magnific etc.), use the prompts below.
+- Save as JPG. Around 2000 px on the long side is ideal for a fast website
+  (4K originals work too, but they make the page slower to load).
+- Keep the main subject in the centre – the shapes crop the edges.
+
+Style line to add to every AI prompt:
+"photorealistic Indian wedding photography, warm golden-hour light, marigold and rose décor,
+rich reds, ivory and gold, shallow depth of field, 85mm lens, natural skin texture, candid,
+editorial, ultra detailed, 4K"
+
+-----------------------------------------------------------------
+OUR STORY  (portrait 4:5)
+about.jpg ........ A wedding planner team arranging a grand floral mandap at golden hour, marigold
+                   garlands, brass lamps, palace courtyard in the background
+
+SERVICE CARDS  (square 1:1, shown in a circle)
+service-01-planning-coordination.jpg ... Wedding planner with a clipboard and walkie-talkie directing staff at a decorated venue
+service-02-decor-mandap-design.jpg ..... Close-up of a lavish mandap with marigolds, roses, drapes and hanging brass bells
+service-03-photography.jpg ............. Photographer with a camera capturing a bride in a red lehenga, soft backlight
+service-04-cinematic-films.jpg ......... Cinema camera on a gimbal filming a couple under fairy lights
+service-05-invites-e-invites.jpg ....... Luxury wedding invitation suite with gold foil, wax seal, marigold petals on silk
+service-06-catering-hospitality.jpg .... Elegant Indian wedding buffet with brass serveware and live counters
+service-07-social-live-coverage.jpg .... Phone on a gimbal live-streaming a sangeet dance, guests cheering
+service-08-destination-weddings.jpg .... Palace or lakeside destination wedding setup at sunset, floral aisle
+
+JOURNEY ARCHES  (portrait 3:4, shown inside a tall arch)
+journey-01-roka.jpg ........ Two families exchanging gifts and sweets at a roka ceremony, warm indoor light
+journey-02-haldi.jpg ....... Bride laughing as relatives apply turmeric paste, yellow outfits, marigold petals flying
+journey-03-mehendi.jpg ..... Close-up of a bride's hands with intricate henna, bangles, rose petals
+journey-04-sangeet.jpg ..... Family dancing at a sangeet night, stage lights, colourful outfits
+journey-05-baraat.jpg ...... Groom on a decorated white horse with dhol players and dancing baraatis
+journey-06-pheras.jpg ...... Couple walking around the sacred fire under the mandap, tied knot, priest chanting
+journey-07-reception.jpg ... Couple entering a grand reception hall with sparklers and chandeliers
+
+GALLERY CARDS  (portrait 3:4, shown in an arched card)
+gallery-haldi.jpg ......... Haldi ceremony, bride covered in turmeric, joyful candid moment
+gallery-mehendi.jpg ....... Mehendi function, bride showing henna hands, floral swing
+gallery-sangeet.jpg ....... Sangeet performance, couple dancing, confetti, stage lights
+gallery-baraat.jpg ........ Baraat procession, groom in sherwani and safa, fireworks
+gallery-varmala.jpg ....... Bride and groom exchanging flower garlands (varmala) on a decorated stage
+gallery-pheras.jpg ........ Pheras around the sacred fire, close and emotional
+gallery-vidaai.jpg ........ Emotional vidaai, bride hugging her parents, flower petals
+gallery-reception.jpg ..... Reception portrait of the couple in evening wear, chandelier bokeh
