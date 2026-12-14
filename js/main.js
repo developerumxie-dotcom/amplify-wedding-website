@@ -58,74 +58,194 @@
     const meta = () => { if (vid.duration && isFinite(vid.duration)) dur = vid.duration; };
     ['loadedmetadata', 'durationchange', 'canplay'].forEach((e) => vid.addEventListener(e, meta));
     vid.addEventListener('loadeddata', () => {
-      if (dir === 'f' && vid.currentTime < 0.02 && rawP() < 0.01) vid.currentTime = 0.02;
+      if (dir === 'f' && vid.currentTime < 0.02 && window.scrollY < 10) vid.currentTime = 0.02;
     }, { once: true });
     meta();
-    const rawP = () => {
-      const r = hero.getBoundingClientRect();
-      const total = hero.offsetHeight - window.innerHeight;
-      return total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 1;
-    };
-    const portrait = () => window.innerHeight > window.innerWidth * 1.05;
-    const filmTime = () => dir === 'f' ? vid.currentTime : Math.max(0, dur - rev.currentTime);
-    const play = (v, rate) => {
-      v.playbackRate = rate;
-      if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { }); }
-    };
-    // swap to the other video at the same moment of the film
-    const swapTo = (d, t) => {
-      switching = true;
-      const from = d === 'f' ? rev : vid, to = d === 'f' ? vid : rev;
-      from.pause();
-      const done = () => {
-        to.removeEventListener('seeked', done);
-        dir = d; hero.classList.toggle('rev', d === 'r'); switching = false;
-      };
-      to.addEventListener('seeked', done);
-      to.currentTime = d === 'f' ? t : Math.max(0, dur - t);
-      setTimeout(() => { if (switching) done(); }, 700);   // safety net
-    };
-    const loop = () => {
-      const p = rawP();
-      const pastHero = hero.getBoundingClientRect().bottom <= 0 || p >= 0.99;
-      if (dur && !switching) {
-        const t = filmTime();
-        const target = Math.min(p / SEQ_END, 1) * dur;
-        const gap = target - t;
-        if (Math.abs(gap) > 0.45) {
-          // Keep video locked in step even on fast scrolls so doors open before text arrives
-          const stepped = Math.max(0, Math.min(dur, t + gap * 0.28));
-          if (gap > 0) {
-            if (dir !== 'f') swapTo('f', stepped); else { vid.pause(); vid.currentTime = stepped; }
-          } else {
-            if (dir !== 'r') swapTo('r', stepped); else { rev.pause(); rev.currentTime = Math.max(0, dur - stepped); }
-          }
-        } else if (gap > 0.03) {                            // doors opening smoothly
-          if (dir !== 'f') swapTo('f', t); else play(vid, 0.78);
-        } else if (gap < -0.03) {                           // doors closing smoothly
-          if (dir !== 'r') swapTo('r', t); else play(rev, 0.85);
-        } else { vid.pause(); rev.pause(); }
-        const ft = filmTime();
-        const done = ft >= dur - 0.08 || p >= 0.62;
-        const effectiveP = done ? p : Math.min(p, ft / dur * SEQ_END);
-        hero.style.setProperty('--p', effectiveP.toFixed(4));
-        if (portrait()) hero.style.setProperty('--vx', (50 + 20 * Math.min(Math.max((ft / dur - 0.72) / 0.12, 0), 1)).toFixed(1) + '%');
-        syncHeader(pastHero || (navShown ? effectiveP >= 0.50 : effectiveP >= 0.54));
-      } else if (!dur) {
-        hero.style.setProperty('--p', pastHero ? '1' : '0');
-        syncHeader(pastHero);
-      } else if (pastHero) {
+
+    const isMobileGate = window.matchMedia('(max-width: 760px)').matches;
+    if (isMobileGate) {
+      // Mobile: 1 upward swipe plays doors smoothly end-to-end and locks page scroll until video + text reveal complete
+      let gateState = (window.scrollY > 40 || (window.location.hash && window.location.hash !== '#top')) ? 'open' : 'closed';
+      let touchStartY = 0;
+      let revealStart = 0;
+      let fallbackTimer = 0;
+
+      const setMobileEndFrame = () => {
+        hero.style.setProperty('--p', '1');
+        hero.style.setProperty('--vx', '70%');
         syncHeader(true);
+        if (dur) vid.currentTime = Math.max(0, dur - 0.06);
+        vid.pause();
+      };
+
+      const startReveal = () => {
+        if (gateState === 'open' || gateState === 'revealing') return;
+        gateState = 'revealing';
+        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = 0; }
+        vid.pause();
+        revealStart = performance.now();
+        const stepReveal = (now) => {
+          const u = Math.min((now - revealStart) / 720, 1);
+          const eased = 1 - Math.pow(1 - u, 3);
+          const p = 0.54 + eased * 0.46;
+          hero.style.setProperty('--p', p.toFixed(4));
+          hero.style.setProperty('--vx', '70%');
+          if (p >= 0.58) syncHeader(true);
+          if (u < 1) {
+            requestAnimationFrame(stepReveal);
+          } else {
+            gateState = 'open';
+            hero.style.setProperty('--p', '1');
+            document.documentElement.classList.remove('gate-locked');
+            syncHeader(true);
+          }
+        };
+        requestAnimationFrame(stepReveal);
+      };
+
+      const startGateOpen = () => {
+        if (gateState !== 'closed') return;
+        gateState = 'opening';
+        window.scrollTo(0, 0);
+        hero.style.setProperty('--p', '0.06');
+        vid.muted = true;
+        vid.playbackRate = 0.85;
+        if (vid.currentTime < 0.02) vid.currentTime = 0.02;
+        const pr = vid.play();
+        if (pr && pr.catch) pr.catch(() => startReveal());
+
+        fallbackTimer = setTimeout(() => {
+          if (gateState === 'opening') startReveal();
+        }, 8500);
+
+        const trackOpen = () => {
+          if (gateState !== 'opening') return;
+          if (window.scrollY > 0) window.scrollTo(0, 0);
+          if (dur > 0) {
+            const frac = Math.min(vid.currentTime / dur, 1);
+            const p = Math.max(0.06, frac * 0.54);
+            hero.style.setProperty('--p', p.toFixed(4));
+            hero.style.setProperty('--vx', (50 + 20 * Math.min(Math.max((frac - 0.72) / 0.12, 0), 1)).toFixed(1) + '%');
+            if (vid.ended || vid.currentTime >= dur - 0.08) {
+              startReveal();
+              return;
+            }
+          }
+          requestAnimationFrame(trackOpen);
+        };
+        vid.addEventListener('ended', startReveal, { once: true });
+        requestAnimationFrame(trackOpen);
+      };
+
+      if (gateState === 'open') {
+        if (dur) setMobileEndFrame();
+        else vid.addEventListener('loadedmetadata', setMobileEndFrame, { once: true });
+        hero.style.setProperty('--p', '1');
+        syncHeader(true);
+      } else {
+        document.documentElement.classList.add('gate-locked');
+        hero.style.setProperty('--p', '0');
+        hero.style.setProperty('--vx', '50%');
       }
+
+      const vHint = hero.querySelector('.vHint');
+      if (vHint) vHint.addEventListener('click', startGateOpen);
+
+      window.addEventListener('touchstart', (e) => {
+        if (gateState !== 'open' && e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (gateState === 'open') return;
+        e.preventDefault();
+        if (gateState === 'closed' && e.touches.length === 1) {
+          const dy = e.touches[0].clientY - touchStartY;
+          if (dy < -16) startGateOpen();
+        }
+      }, { passive: false });
+
+      window.addEventListener('wheel', (e) => {
+        if (gateState === 'open') return;
+        e.preventDefault();
+        if (gateState === 'closed' && e.deltaY > 4) startGateOpen();
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (gateState === 'open') return;
+        if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
+          e.preventDefault();
+          if (gateState === 'closed') startGateOpen();
+        }
+      });
+    } else {
+      const rawP = () => {
+        const r = hero.getBoundingClientRect();
+        const total = hero.offsetHeight - window.innerHeight;
+        return total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 1;
+      };
+      const portrait = () => window.innerHeight > window.innerWidth * 1.05;
+      const filmTime = () => dir === 'f' ? vid.currentTime : Math.max(0, dur - rev.currentTime);
+      const play = (v, rate) => {
+        v.playbackRate = rate;
+        if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { }); }
+      };
+      // swap to the other video at the same moment of the film
+      const swapTo = (d, t) => {
+        switching = true;
+        const from = d === 'f' ? rev : vid, to = d === 'f' ? vid : rev;
+        from.pause();
+        const done = () => {
+          to.removeEventListener('seeked', done);
+          dir = d; hero.classList.toggle('rev', d === 'r'); switching = false;
+        };
+        to.addEventListener('seeked', done);
+        to.currentTime = d === 'f' ? t : Math.max(0, dur - t);
+        setTimeout(() => { if (switching) done(); }, 700);   // safety net
+      };
+      const loop = () => {
+        const p = rawP();
+        const pastHero = hero.getBoundingClientRect().bottom <= 0 || p >= 0.99;
+        if (dur && !switching) {
+          const t = filmTime();
+          const target = Math.min(p / SEQ_END, 1) * dur;
+          const gap = target - t;
+          if (Math.abs(gap) > 0.45) {
+            // Keep video locked in step even on fast scrolls so doors open before text arrives
+            const stepped = Math.max(0, Math.min(dur, t + gap * 0.28));
+            if (gap > 0) {
+              if (dir !== 'f') swapTo('f', stepped); else { vid.pause(); vid.currentTime = stepped; }
+            } else {
+              if (dir !== 'r') swapTo('r', stepped); else { rev.pause(); rev.currentTime = Math.max(0, dur - stepped); }
+            }
+          } else if (gap > 0.03) {                            // doors opening smoothly
+            if (dir !== 'f') swapTo('f', t); else play(vid, 0.78);
+          } else if (gap < -0.03) {                           // doors closing smoothly
+            if (dir !== 'r') swapTo('r', t); else play(rev, 0.85);
+          } else { vid.pause(); rev.pause(); }
+          const ft = filmTime();
+          const done = ft >= dur - 0.08 || p >= 0.62;
+          const effectiveP = done ? p : Math.min(p, ft / dur * SEQ_END);
+          hero.style.setProperty('--p', effectiveP.toFixed(4));
+          if (portrait()) hero.style.setProperty('--vx', (50 + 20 * Math.min(Math.max((ft / dur - 0.72) / 0.12, 0), 1)).toFixed(1) + '%');
+          syncHeader(pastHero || (navShown ? effectiveP >= 0.50 : effectiveP >= 0.54));
+        } else if (!dur) {
+          hero.style.setProperty('--p', pastHero ? '1' : '0');
+          syncHeader(pastHero);
+        } else if (pastHero) {
+          syncHeader(true);
+        }
+        requestAnimationFrame(loop);
+      };
+      // iOS needs a user gesture before a video may play
+      const unlock = () => {
+        [vid, rev].forEach((v) => { const pr = v.play(); if (pr && pr.then) pr.then(() => v.pause()).catch(() => { }); });
+        ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((e) => window.removeEventListener(e, unlock));
+      };
+      ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((e) => window.addEventListener(e, unlock, { passive: true }));
       requestAnimationFrame(loop);
-    };
-    // iOS needs a user gesture before a video may play
-    const unlock = () => {
-      [vid, rev].forEach((v) => { const pr = v.play(); if (pr && pr.then) pr.then(() => v.pause()).catch(() => { }); });
-      ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((e) => window.removeEventListener(e, unlock));
-    };
-    ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((e) => window.addEventListener(e, unlock, { passive: true }));
-    requestAnimationFrame(loop);
+    }
   }
 
   if (vid && calm) {                     // reduced motion: show the final wedding scene

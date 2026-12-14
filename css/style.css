@@ -825,6 +825,10 @@ html {
   background: linear-gradient(90deg, #C9963F, #F2C14E)
 }
 
+.vh-mob {
+  display: none
+}
+
 .vhero.vlive .vHint {
   display: flex
 }
@@ -2039,13 +2043,77 @@ a.ft-citem:hover {
     font-weight: 600
   }
 
-  /* Hero mobile layout: graceful door reveal + full-screen wedding scene (no bottom white block) */
+  html.gate-locked,
+  html.gate-locked body {
+    overflow: hidden !important;
+    overscroll-behavior: none
+  }
+
+  /* Hero mobile layout: 1-swipe gate video lock, dark-warm bottom scrim fade, luminous ivory/gold copy */
+  .vh-desk {
+    display: none
+  }
+
+  .vh-mob {
+    display: inline
+  }
+
   .vhero.vlive {
-    height: 3200px
+    height: 100vh;
+    height: 100svh
   }
 
   .vShade {
-    background: none
+    background: linear-gradient(to top, rgba(22, 9, 5, .84) 0%, rgba(22, 9, 5, .64) 36%, rgba(22, 9, 5, .24) 56%, rgba(22, 9, 5, 0) 74%)
+  }
+
+  .vText {
+    text-shadow: 0 2px 14px rgba(16, 6, 3, .65)
+  }
+
+  .vt-sk {
+    color: #FFE4A8
+  }
+
+  .vt-tag {
+    color: #F3D9A0
+  }
+
+  .vt-sh {
+    color: #F6CE7E
+  }
+
+  .vt-amp {
+    background: linear-gradient(180deg, #FFF8EA 12%, #F2C14E 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #FBF5EA;
+    filter: drop-shadow(0 3px 16px rgba(16, 6, 3, .72))
+  }
+
+  .vt-sub {
+    color: #FBF5EA
+  }
+
+  .vt-p {
+    color: rgba(251, 243, 227, .9)
+  }
+
+  .vt-walk {
+    background: rgba(251, 243, 227, .14);
+    border-color: rgba(242, 193, 78, .75);
+    color: #FBF5EA;
+    backdrop-filter: blur(8px)
+  }
+
+  .vt-walk svg path {
+    fill: #F2C14E
+  }
+
+  .vHint {
+    pointer-events: auto;
+    cursor: pointer
   }
 
   .vText {
