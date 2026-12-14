@@ -12,6 +12,8 @@
         content="Planning, décor, photography, cinematic films and social coverage for Indian weddings.">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#8E2A1E">
+    <meta name="color-scheme" content="light only">
+    <meta name="supported-color-schemes" content="light">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -35,8 +37,8 @@
                 <feTurbulence type="fractalNoise" baseFrequency="0.005" numOctaves="3" seed="11"></feTurbulence>
                 <feColorMatrix values="0 0 0 0 0.62 0 0 0 0 0.46 0 0 0 0 0.24 0 0 0 0.35 -0.1"></feColorMatrix>
             </filter>
-            <rect width="100%" height="100%" filter="url(#paperGrain)"></rect>
-            <rect width="100%" height="100%" filter="url(#paperBlot)"></rect>
+            <rect width="100%" height="100%" fill="transparent" filter="url(#paperGrain)"></rect>
+            <rect width="100%" height="100%" fill="transparent" filter="url(#paperBlot)"></rect>
         </svg>
         <div class="bar" aria-hidden="true"
             style="position: fixed; top: 0; left: 0; right: 0; height: 3px; background: #C9963F; transform-origin: 0 50%; z-index: 60">
@@ -130,7 +132,9 @@
                                 </svg></a>
                         </div>
                     </div>
-                    <div class="vHint" aria-hidden="true"><span class="vMouse"><i></i></span><span class="vh-desk">Scroll to open the doors</span><span class="vh-mob">Swipe to open the doors</span>
+                    <div class="vHint" aria-hidden="true"><span class="vMouse"><i></i></span><span
+                            class="vh-desk">Scroll to open the doors</span><span class="vh-mob">Swipe to open the
+                            doors</span>
                     </div>
                     <div class="vBar" aria-hidden="true"><i></i></div>
                 </div>
@@ -230,19 +234,22 @@
                                     <span
                                         style="font-family: Cinzel, serif; font-size: 34px; font-weight: 700; line-height: 1; color: #2B1A12">3D</span><span
                                         style="font-size: 11px; font-weight: 600; letter-spacing: .12em; margin-top: 8px; text-transform: uppercase; color: #5A4535">Décor
-                                        previews before build</span></div>
+                                        previews before build</span>
+                                </div>
                                 <div class="about-badge"
                                     style="width: 150px; height: 150px; border-radius: 50%; border: 1.5px solid #C9963F; background: #FBF3E3; box-shadow: 0 0 0 6px #FBF3E3, 0 0 0 7.5px #E6CFA8, 8px 10px 0 7px #E98A1E; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px">
                                     <span
                                         style="font-family: Cinzel, serif; font-size: 34px; font-weight: 700; line-height: 1; color: #2B1A12">4K</span><span
                                         style="font-size: 11px; font-weight: 600; letter-spacing: .12em; margin-top: 8px; text-transform: uppercase; color: #5A4535">Cinematic
-                                        wedding films</span></div>
+                                        wedding films</span>
+                                </div>
                                 <div class="about-badge"
                                     style="width: 150px; height: 150px; border-radius: 50%; border: 1.5px solid #C9963F; background: #FBF3E3; box-shadow: 0 0 0 6px #FBF3E3, 0 0 0 7.5px #E6CFA8, 8px 10px 0 7px #C8323C; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px">
                                     <span
                                         style="font-family: Cinzel, serif; font-size: 34px; font-weight: 700; line-height: 1; color: #2B1A12">24/7</span><span
                                         style="font-size: 11px; font-weight: 600; letter-spacing: .12em; margin-top: 8px; text-transform: uppercase; color: #5A4535">Wedding-week
-                                        command desk</span></div>
+                                        command desk</span>
+                                </div>
                             </div>
                             <p
                                 style="margin: 48px 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .24em; color: #8A6420; text-transform: uppercase">
@@ -274,7 +281,8 @@
                             Choose one service or hand us the whole wedding. Every card is a department of your
                             celebration, run by specialists.</p>
                     </div>
-                    <div class="services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px">
+                    <div class="services-grid"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px">
                         <div class="fly">
                             <div class="tc"
                                 style="height: 100%; background: #F3E4CC; border: 1.5px solid #C9A877; border-radius: 140px 140px 20px 20px; padding: 42px 26px 34px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; min-height: 330px; box-shadow: 8px 10px 0 #E6CFA8">
@@ -514,7 +522,8 @@
             </section>
         </div>
 
-        <section id="ceremonies" class="drumwrap" aria-label="Ceremonies" style="position: relative; background: #FBF3E3">
+        <section id="ceremonies" class="drumwrap" aria-label="Ceremonies"
+            style="position: relative; background: #FBF3E3">
             <div class="ceremonies-stage"
                 style="position: sticky; top: 0; height: min(100vh, 920px); min-height: 700px; overflow: clip; perspective: 1300px; perspective-origin: 50% 40%">
                 <div class="deco" aria-hidden="true"><img class="dz d-treeL" src="images/deco/flower-tree.webp" alt=""
@@ -528,8 +537,9 @@
                     <p
                         style="margin: 0 0 18px; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: Jost, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .32em; color: #8A6420; text-transform: uppercase">
                         <span aria-hidden="true"
-                            style="width: 34px; height: 1px; background: #8A6420"></span>Ceremonies<span aria-hidden="true"
-                            style="width: 34px; height: 1px; background: #8A6420"></span></p>
+                            style="width: 34px; height: 1px; background: #8A6420"></span>Ceremonies<span
+                            aria-hidden="true" style="width: 34px; height: 1px; background: #8A6420"></span>
+                    </p>
                     <h2
                         style="margin: 0; text-align: center; font-family: Cinzel, serif; font-weight: 700; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.1; letter-spacing: .04em; color: #2B1A12">
                         Moments we<span
@@ -644,7 +654,8 @@
                     </div>
                 </div>
                 <div class="cer-mob-nav" aria-label="Browse ceremonies">
-                    <button type="button" class="cer-mob-btn" id="cerPrev" aria-label="Previous ceremony">&#8249;</button>
+                    <button type="button" class="cer-mob-btn" id="cerPrev"
+                        aria-label="Previous ceremony">&#8249;</button>
                     <span class="cer-mob-count" id="cerCount">1 / 8 &middot; Swipe</span>
                     <button type="button" class="cer-mob-btn" id="cerNext" aria-label="Next ceremony">&#8250;</button>
                 </div>
@@ -662,7 +673,8 @@
                         style="margin: 0 0 18px; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: Jost, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .32em; color: #8A6420; text-transform: uppercase">
                         <span aria-hidden="true"
                             style="width: 34px; height: 1px; background: #8A6420"></span>Gallery<span aria-hidden="true"
-                            style="width: 34px; height: 1px; background: #8A6420"></span></p>
+                            style="width: 34px; height: 1px; background: #8A6420"></span>
+                    </p>
                     <h2
                         style="margin: 0; text-align: center; font-family: Cinzel, serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.1; letter-spacing: .04em; color: #2B1A12">
                         Real celebrations<span
@@ -670,7 +682,8 @@
                             frame &amp; story</span></h2>
                     <p
                         style="margin: 20px auto 0; max-width: 580px; text-align: center; font-size: 17px; line-height: 1.7; color: #5A4535">
-                        Scroll to flip through each celebration in depth — click any glossy frame to view full screen, or explore the full collection below.</p>
+                        Scroll to flip through each celebration in depth — click any glossy frame to view full screen,
+                        or explore the full collection below.</p>
                 </div>
 
                 <div class="gal-deck-scroll" id="galDeckWrap" aria-label="Scroll-driven 3D wedding photo stack">
@@ -703,8 +716,8 @@
                             aria-selected="false">Bridal &amp; Couple</button>
                         <button type="button" class="gal-tab" data-filter="mandap" role="tab"
                             aria-selected="false">Mandap &amp; Pheras</button>
-                        <button type="button" class="gal-tab" data-filter="haldi" role="tab"
-                            aria-selected="false">Haldi &amp; Mehendi</button>
+                        <button type="button" class="gal-tab" data-filter="haldi" role="tab" aria-selected="false">Haldi
+                            &amp; Mehendi</button>
                         <button type="button" class="gal-tab" data-filter="baraat" role="tab"
                             aria-selected="false">Baraat &amp; Squad</button>
                     </div>
@@ -727,13 +740,15 @@
             <button type="button" class="gal-nav gal-next" aria-label="Next photo">&#8250;</button>
         </div>
 
-        <section class="sec-how" aria-label="How it works" style="position: relative; background: #FBF3E3; padding: 110px 32px 130px">
+        <section class="sec-how" aria-label="How it works"
+            style="position: relative; background: #FBF3E3; padding: 110px 32px 130px">
             <div style="max-width: 1200px; margin: 0 auto">
                 <div class="flip sec-head" style="margin-bottom: 70px">
                     <p
                         style="margin: 0 0 18px; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: Jost, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .32em; color: #8A6420; text-transform: uppercase">
                         <span aria-hidden="true" style="width: 34px; height: 1px; background: #8A6420"></span>How it
-                        works<span aria-hidden="true" style="width: 34px; height: 1px; background: #8A6420"></span></p>
+                        works<span aria-hidden="true" style="width: 34px; height: 1px; background: #8A6420"></span>
+                    </p>
                     <h2
                         style="margin: 0; text-align: center; font-family: Cinzel, serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.1; letter-spacing: .04em; color: #2B1A12">
                         From “haan” to<span
@@ -793,7 +808,8 @@
                     </div>
                 </div>
                 <div class="cer-mob-nav" aria-label="Browse ceremonies">
-                    <button type="button" class="cer-mob-btn" id="cerPrev" aria-label="Previous ceremony">&#8249;</button>
+                    <button type="button" class="cer-mob-btn" id="cerPrev"
+                        aria-label="Previous ceremony">&#8249;</button>
                     <span class="cer-mob-count" id="cerCount">1 / 8 &middot; Swipe</span>
                     <button type="button" class="cer-mob-btn" id="cerNext" aria-label="Next ceremony">&#8250;</button>
                 </div>
@@ -831,7 +847,8 @@
                             style="margin: 0 0 18px; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: Jost, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .32em; color: #8A6420; text-transform: uppercase">
                             <span aria-hidden="true"
                                 style="width: 34px; height: 1px; background: #8A6420"></span>Packages<span
-                                aria-hidden="true" style="width: 34px; height: 1px; background: #8A6420"></span></p>
+                                aria-hidden="true" style="width: 34px; height: 1px; background: #8A6420"></span>
+                        </p>
                         <h2
                             style="margin: 0; text-align: center; font-family: Cinzel, serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.1; letter-spacing: .04em; color: #2B1A12">
                             Choose your<span
@@ -943,7 +960,8 @@
                             style="margin: 0 0 18px; display: flex; align-items: center; justify-content: flex-start; gap: 14px; font-family: Jost, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .32em; color: #8A6420; text-transform: uppercase">
                             <span aria-hidden="true"
                                 style="width: 34px; height: 1px; background: #8A6420"></span>Enquire<span
-                                aria-hidden="true" style="width: 34px; height: 1px; background: #8A6420"></span></p>
+                                aria-hidden="true" style="width: 34px; height: 1px; background: #8A6420"></span>
+                        </p>
                         <h2
                             style="margin: 0; text-align: left; font-family: Cinzel, serif; font-weight: 700; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.1; letter-spacing: .04em; color: #2B1A12">
                             Let’s plan your<span
@@ -1240,8 +1258,7 @@
                             target="_blank" rel="noopener" aria-label="Amplify Weddings on WhatsApp">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path
-                                    d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+                                <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
                                 <path
                                     d="M9.3 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5a7.2 7.2 0 0 0 2.7 2.7c.2.1.4.1.5 0l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.4.5-2.6 0a10.4 10.4 0 0 1-5-5c-.5-1.2-.3-2.1 0-2.6z" />
                             </svg>
