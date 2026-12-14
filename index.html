@@ -24,7 +24,7 @@
 <body>
     <div class="" style="min-height: 100vh; overflow-x: clip; background: #FBF3E3">
 
-        <svg aria-hidden="true" width="100%" height="100%"
+        <svg class="paper-overlay" aria-hidden="true" width="100%" height="100%"
             style="position: fixed; inset: 0; pointer-events: none; z-index: 70; mix-blend-mode: multiply; opacity: .55">
             <filter id="paperGrain">
                 <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch">
@@ -643,6 +643,11 @@
                         </div>
                     </div>
                 </div>
+                <div class="cer-mob-nav" aria-label="Browse ceremonies">
+                    <button type="button" class="cer-mob-btn" id="cerPrev" aria-label="Previous ceremony">&#8249;</button>
+                    <span class="cer-mob-count" id="cerCount">1 / 8 &middot; Swipe</span>
+                    <button type="button" class="cer-mob-btn" id="cerNext" aria-label="Next ceremony">&#8250;</button>
+                </div>
             </div>
         </section>
 
@@ -665,22 +670,35 @@
                             frame &amp; story</span></h2>
                     <p
                         style="margin: 20px auto 0; max-width: 580px; text-align: center; font-size: 17px; line-height: 1.7; color: #5A4535">
-                        Hover to pause and tilt, click any moment to preview — or open the complete wedding collection below.</p>
+                        Scroll to flip through each celebration in depth — click any glossy frame to view full screen, or explore the full collection below.</p>
                 </div>
 
-                <div class="gal-marquee" aria-label="Featured wedding highlights">
-                    <div class="gal-track" id="galTrack"></div>
+                <div class="gal-deck-scroll" id="galDeckWrap" aria-label="Scroll-driven 3D wedding photo stack">
+                    <div class="gal-deck-stage">
+                        <div class="gal-deck" id="galDeck"></div>
+                        <div class="gal-deck-hud">
+                            <button type="button" class="gal-deck-btn" id="galDeckPrev"
+                                aria-label="Previous wedding photo">&#8249;</button>
+                            <div class="gal-deck-meta">
+                                <span class="gal-deck-tag" id="galDeckCat">Bridal Entry</span>
+                                <strong class="gal-deck-title" id="galDeckTitle">Sparkler Aisle Walk</strong>
+                                <em class="gal-deck-count" id="galDeckCount">1 / 12 &middot; Scroll</em>
+                            </div>
+                            <button type="button" class="gal-deck-btn" id="galDeckNext"
+                                aria-label="Next wedding photo">&#8250;</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="gal-actions">
                     <button type="button" class="btn gal-more-btn" id="galMoreBtn" aria-expanded="false"
-                        aria-controls="galFullWrap">More Photos (35)</button>
+                        aria-controls="galFullWrap">Explore Full Collection</button>
                 </div>
 
                 <div id="galFullWrap" class="gal-full" hidden>
                     <div class="gal-tabs" role="tablist" aria-label="Filter wedding photos">
                         <button type="button" class="gal-tab is-active" data-filter="all" role="tab"
-                            aria-selected="true">All (35)</button>
+                            aria-selected="true">All Moments</button>
                         <button type="button" class="gal-tab" data-filter="bridal" role="tab"
                             aria-selected="false">Bridal &amp; Couple</button>
                         <button type="button" class="gal-tab" data-filter="mandap" role="tab"
@@ -773,6 +791,11 @@
                         <p style="margin: 0; max-width: 250px; font-size: 16px; line-height: 1.65; color: #5A4535">You
                             show up and enjoy. We run the show, then deliver your photos, films and reels.</p>
                     </div>
+                </div>
+                <div class="cer-mob-nav" aria-label="Browse ceremonies">
+                    <button type="button" class="cer-mob-btn" id="cerPrev" aria-label="Previous ceremony">&#8249;</button>
+                    <span class="cer-mob-count" id="cerCount">1 / 8 &middot; Swipe</span>
+                    <button type="button" class="cer-mob-btn" id="cerNext" aria-label="Next ceremony">&#8250;</button>
                 </div>
             </div>
         </section>
